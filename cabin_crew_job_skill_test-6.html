@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cabin Crew Job Skill Test | MindMatrix7</title>
+<style>
+:root{--bg:#0b1020;--bg2:#121826;--card:rgba(255,255,255,.075);--text:#fff;--muted:#aab7cf;--accent:#00d4ff;--good:#00ff88;--bad:#ff4d6d;--border:rgba(255,255,255,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#1e293b 0,#121826 35%,#0b1020 75%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{padding:34px 18px 22px;text-align:center}.wrap{max-width:1000px;margin:auto;padding:0 16px 40px}
+h1{margin:0;font-size:clamp(1.5rem,4vw,2.5rem);letter-spacing:.3px}.accent{color:var(--accent)}header p{color:var(--muted)}
+.panel,.question{background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:0 14px 38px rgba(0,0,0,.25);backdrop-filter:blur(14px)}
+.panel{padding:16px;margin-bottom:20px}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+button,input{font:inherit}button{cursor:pointer;border:1px solid rgba(0,212,255,.35);border-radius:10px;background:rgba(0,212,255,.1);color:white;padding:10px 14px;transition:.2s}button:hover{transform:translateY(-2px);background:rgba(0,212,255,.22)}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(0,0,0,.25);color:white;margin:12px 0}
+.stats{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.95rem;margin-top:12px}
+.question{padding:20px;margin:16px 0;transition:transform .22s,border .22s;animation:fade .35s ease}.question:hover{transform:translateY(-3px);border-color:rgba(0,212,255,.4)}
+@keyframes fade{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.qhead{display:flex;align-items:flex-start;gap:12px;margin-bottom:15px}.badge{background:rgba(0,212,255,.15);border:1px solid rgba(0,212,255,.35);color:var(--accent);font-weight:800;border-radius:10px;padding:5px 10px;white-space:nowrap}.qtext{font-weight:650;font-size:1.06rem;line-height:1.65}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.option{display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%;background:rgba(255,255,255,.035);border:1px solid var(--border);padding:12px;border-radius:12px;color:var(--text)}.option:hover{border-color:var(--accent);transform:none}.option .letter{color:var(--accent);font-weight:bold}.option.correct{background:rgba(0,255,136,.12);border-color:var(--good);color:#d5ffeb}.option.wrong{background:rgba(255,77,109,.14);border-color:var(--bad);color:#ffe1e7}.option:disabled{cursor:default;opacity:1}
+.answer{margin-top:12px;min-height:26px;color:var(--good);font-weight:700}.answer.hidden{visibility:hidden}.answer.explain{color:var(--muted);font-weight:500;font-size:.92rem}
+#key{margin-top:30px;padding:22px}.keygrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:18px 0}.keyitem{background:rgba(255,255,255,.05);border:1px solid var(--border);padding:10px;border-radius:9px;text-align:center}.empty{color:var(--muted)}.hidden-card{display:none!important}
+footer{text-align:center;color:var(--muted);padding:22px 5px;font-size:.85rem}
+@media(max-width:650px){.options{grid-template-columns:1fr}.keygrid{grid-template-columns:repeat(3,1fr)}header{padding-top:24px}.question{padding:15px}.toolbar button{flex:1 1 40%}}
+@media print{body{background:white;color:#111}.panel,.question{background:white;color:#111;border:1px solid #aaa;box-shadow:none}.option{color:#111;border:1px solid #aaa}.toolbar,input,header p,#key button,#topBtn,footer{display:none!important}.answer{color:#111}.question{break-inside:avoid}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>✈️ <span class="accent">Cabin Crew</span> Job Skill Test</h1>
+<p>अपनी एयरलाइन सेवा, सुरक्षा और पेशेवर कौशल को परखें</p>
+</header>
+<main class="wrap">
+<section class="panel">
+<div class="toolbar">
+<button onclick="window.print()">🖨️ Print Quiz</button>
+<button onclick="showAll()">✓ Show All Answers</button>
+<button onclick="hideAll()">✕ Hide All Answers</button>
+<button onclick="toggleTheme()">◐ Dark Mode Toggle</button>
+<button id="topBtn" onclick="goTop()">↑ Back To Top</button>
+</div>
+<input id="search" type="search" placeholder="🔍 प्रश्न खोजें..." oninput="searchQuestions()" aria-label="Search questions">
+<div class="stats"><span>कुल प्रश्न: <b>30</b></span><span id="counter">दिखाए गए प्रश्न: 30 / 30</span><span id="score">उत्तर दिए: 0 / 30</span></div>
+</section>
+<div id="quiz"></div>
+<section class="panel" id="key">
+<h2>📋 FULL ANSWER KEY</h2>
+<div class="keygrid" id="keygrid"></div>
+<button onclick="copyKey()">📋 COPY ANSWER KEY</button>
+<p id="copyStatus" class="empty"></p>
+</section>
+<footer>MindMatrix7 • Career Skills Practice • यह अभ्यास क्विज़ है, किसी एयरलाइन की आधिकारिक परीक्षा नहीं।</footer>
+</main>
+<script>
+const qs=[
+{q:"कैबिन क्रू की प्राथमिक जिम्मेदारी क्या है?",o:["यात्रियों को भोजन परोसना","यात्रियों की सुरक्षा और आपातकालीन तैयारी","केवल विमान की सफाई","विमान का मार्ग तय करना"],a:1,e:"सुरक्षा और आपातकालीन प्रक्रियाएँ कैबिन क्रू की सबसे महत्वपूर्ण जिम्मेदारी हैं।"},
+{q:"बोर्डिंग के दौरान कैबिन क्रू को मुख्य रूप से क्या सुनिश्चित करना चाहिए?",o:["यात्रियों के सीट बेल्ट और सामान संबंधी नियमों का पालन","यात्रियों को अधिक खरीदारी कराना","विमान का ईंधन मापना","कॉकपिट का संचालन"],a:0,e:"बोर्डिंग में सुरक्षा निर्देश, सीट बेल्ट, सामान और सुरक्षित केबिन व्यवस्था महत्वपूर्ण हैं।"},
+{q:"यदि यात्री सीट बेल्ट बांधने से मना करे, तो उचित पहला कदम क्या है?",o:["उसे अनदेखा करना","उसे तुरंत विमान से बाहर निकालना","शांत तरीके से नियम और सुरक्षा का कारण समझाना","अन्य यात्रियों से बहस करवाना"],a:2,e:"शांत और स्पष्ट संवाद से अनुपालन का अनुरोध करें तथा जरूरत पर वरिष्ठ क्रू को सूचित करें।"},
+{q:"कैबिन में आग या धुआँ दिखने पर क्रू को क्या करना चाहिए?",o:["स्थिति छिपानी चाहिए","तुरंत निर्धारित प्रक्रिया अपनाकर क्रू और कॉकपिट को सूचित करना","यात्रियों को अकेला छोड़ना","केवल फोटो लेना"],a:1,e:"प्रशिक्षण और एयरलाइन प्रक्रियाओं के अनुसार तत्काल कार्रवाई और संचार जरूरी है।"},
+{q:"किस उपकरण का उपयोग सामान्यतः विमान में ऑक्सीजन उपलब्ध कराने के लिए किया जाता है?",o:["लाइफ जैकेट","फायर एक्सटिंग्विशर","प्राथमिक उपचार किट","ऑक्सीजन मास्क"],a:3,e:"ऑक्सीजन मास्क के जरिए आवश्यकता पड़ने पर यात्रियों को ऑक्सीजन मिलती है।"},
+{q:"यात्रियों को सुरक्षा प्रदर्शन (Safety Demonstration) क्यों दिखाया जाता है?",o:["सुरक्षा उपकरण और आपातकालीन निर्देश समझाने के लिए","मनोरंजन के लिए","टिकट जांच के लिए","भोजन का मेन्यू बताने के लिए"],a:0,e:"इसमें सीट बेल्ट, ऑक्सीजन मास्क, लाइफ जैकेट और आपातकालीन निर्देश समझाए जाते हैं।"},
+{q:"एक यात्री उड़ान के दौरान बेहोश हो जाए। क्रू का उचित कदम क्या है?",o:["यात्री को अकेला छोड़ना","उसे पानी जबरन पिलाना","प्रशिक्षित प्राथमिक उपचार प्रक्रिया अपनाना, मदद बुलाना और स्थिति रिपोर्ट करना","तुरंत उसे खड़ा करना"],a:2,e:"प्रशिक्षण के अनुसार आकलन, सहायता बुलाना और चिकित्सा/कॉकपिट समन्वय करें।"},
+{q:"प्रभावी ग्राहक सेवा का सबसे महत्वपूर्ण गुण कौन सा है?",o:["अधीरता","सहानुभूति और ध्यान से सुनना","यात्रियों से दूरी बनाए रखना","हर शिकायत को नकारना"],a:1,e:"सहानुभूति, सक्रिय सुनना और सम्मानजनक व्यवहार बेहतर सेवा के आधार हैं।"},
+{q:"कैबिन क्रू के लिए टीमवर्क क्यों आवश्यक है?",o:["व्यक्तिगत काम बढ़ाने के लिए","सिर्फ वरिष्ठों को खुश करने के लिए","कार्य विभाजन से बचने के लिए","सुरक्षा और सेवा कार्यों में समन्वय के लिए"],a:3,e:"समन्वित टीम सुरक्षा, समय और यात्रियों की जरूरतों को बेहतर संभालती है।"},
+{q:"किस व्यवहार से पेशेवर संवाद का संकेत मिलता है?",o:["स्पष्ट, विनम्र और सम्मानजनक भाषा","व्यंग्यात्मक जवाब","यात्री की बात बीच में काटना","गुस्से में बोलना"],a:0,e:"विनम्र और स्पष्ट संवाद कठिन स्थितियों में भी भरोसा बनाए रखता है।"},
+{q:"यदि यात्री के पास निर्धारित सीमा से अधिक केबिन सामान हो, तो क्या करना चाहिए?",o:["सामान छिपा देना","नियमों को नजरअंदाज करना","एयरलाइन प्रक्रिया के अनुसार समाधान समझाना","यात्री से सामान फेंकने को कहना"],a:2,e:"सामान के नियमों का पालन करते हुए निर्धारित प्रक्रिया से मदद करें।"},
+{q:"विमान में लाइफ जैकेट का सामान्य उपयोग कब होता है?",o:["सामान रखने के लिए","निर्धारित जल-आपातकालीन स्थिति में","ठंड से बचने के लिए","सोने के लिए"],a:1,e:"लाइफ जैकेट पानी पर उतरने या पानी संबंधी आपातकाल के निर्देशों के अनुसार उपयोग होती है।"},
+{q:"कैबिन क्रू को उड़ान से पहले सुरक्षा जांच क्यों करनी होती है?",o:["यात्रियों का मनोरंजन करने के लिए","सिर्फ समय बिताने के लिए","केवल भोजन की संख्या गिनने के लिए","केबिन और सुरक्षा उपकरणों की तैयारी सुनिश्चित करने के लिए"],a:3,e:"प्री-फ्लाइट जांच से सुरक्षा उपकरण और केबिन की तैयारी की पुष्टि होती है।"},
+{q:"यात्री की शिकायत सुनते समय सबसे अच्छा तरीका कौन सा है?",o:["ध्यान से सुनना, शांत रहना और समाधान के विकल्प देना","तुरंत बहस करना","शिकायत को व्यक्तिगत लेना","यात्री को चुप कराना"],a:0,e:"सुनना, समस्या समझना और समाधान या उचित escalation करना महत्वपूर्ण है।"},
+{q:"किस स्थिति में कैबिन क्रू को कॉकपिट से समन्वय करना चाहिए?",o:["सिर्फ मेन्यू बदलने पर","हर व्यक्तिगत बातचीत पर","सुरक्षा, चिकित्सा या संचालन से जुड़ी महत्वपूर्ण परिस्थिति में","केवल यात्रियों के मनोरंजन पर"],a:2,e:"महत्वपूर्ण सुरक्षा, चिकित्सा और संचालन स्थितियों में स्थापित संचार प्रक्रिया का पालन करें।"},
+{q:"'Brace position' निर्देश का उद्देश्य क्या है?",o:["आराम से सोना","कुछ आपातकालीन परिस्थितियों में चोट के जोखिम को कम करने में मदद","भोजन जल्दी खाना","सामान सुरक्षित रखना"],a:1,e:"निर्देशित brace position कुछ आपात स्थितियों में शरीर को चोट से बचाने में मदद कर सकती है।"},
+{q:"कैबिन क्रू को विमान में संदिग्ध वस्तु मिलने पर क्या करना चाहिए?",o:["उसे खोलकर देखना","बिना रिपोर्ट किए हटाना","यात्रियों को वस्तु छूने देना","वस्तु को न छेड़ना और स्थापित सुरक्षा प्रक्रिया के अनुसार रिपोर्ट करना"],a:3,e:"संदिग्ध वस्तु को न छुएँ, स्थापित प्रक्रिया और वरिष्ठ/सुरक्षा समन्वय का पालन करें।"},
+{q:"उड़ान में अशांत हवा (Turbulence) के दौरान क्रू को क्या प्राथमिकता देनी चाहिए?",o:["सुरक्षा निर्देश और सुरक्षित स्थिति के अनुसार काम करना","सेवा जारी रखना हर हाल में","गैली में काम करना","यात्रियों को खड़े रहने देना"],a:0,e:"अशांति के दौरान सुरक्षा निर्देशों और क्रू की सुरक्षित स्थिति को प्राथमिकता दें।"},
+{q:"एक यात्री दूसरे यात्री से विवाद कर रहा है। क्रू का उपयुक्त व्यवहार क्या है?",o:["विवाद में पक्ष लेना","उसे बढ़ावा देना","शांत रहकर स्थिति नियंत्रित करना और आवश्यकतानुसार मदद बुलाना","विवाद को अनदेखा करना"],a:2,e:"संयमित de-escalation और आवश्यक सहयोग विवाद को संभालने का सुरक्षित तरीका है।"},
+{q:"कैबिन क्रू के लिए grooming और uniform standards क्यों महत्वपूर्ण हैं?",o:["केवल फोटो के लिए","स्वच्छता, पेशेवर छवि और एयरलाइन मानकों के लिए","यात्रियों को डराने के लिए","काम से बचने के लिए"],a:1,e:"साफ-सुथरी प्रस्तुति और uniform standards पेशेवर अपेक्षाओं का हिस्सा हैं।"},
+{q:"एक यात्री भोजन संबंधी allergy बताता है। क्रू को क्या करना चाहिए?",o:["गारंटी देना कि कोई जोखिम नहीं","यात्री की बात अनदेखी करना","सिर्फ भोजन बदल देना, बिना जांच","जानकारी स्पष्ट करना, उपलब्ध विवरण जांचना और अनिश्चितता में झूठी गारंटी न देना"],a:3,e:"एलर्जी संबंधी जोखिम में सावधानी, उपलब्ध जानकारी और निर्धारित प्रक्रिया महत्वपूर्ण हैं।"},
+{q:"विमान में प्राथमिक उपचार किट का उपयोग किस उद्देश्य से होता है?",o:["अनुमोदित प्राथमिक उपचार जरूरतों के लिए","सामान पैक करने के लिए","भोजन रखने के लिए","सफाई करने के लिए"],a:0,e:"प्राथमिक उपचार किट प्रशिक्षित व्यक्ति द्वारा आवश्यक प्रारंभिक सहायता के लिए उपयोग की जाती है।"},
+{q:"'CRM' (Crew Resource Management) का उद्देश्य क्या है?",o:["सिर्फ टिकट बिक्री","केवल वरिष्ठ क्रू का आदेश","टीम संचार, निर्णय और संसाधनों का सुरक्षित समन्वय","यात्रियों की संख्या बढ़ाना"],a:2,e:"CRM टीमवर्क, communication, situational awareness और decision-making को मजबूत करता है।"},
+{q:"यदि कोई यात्री सुरक्षा निर्देश समझ नहीं पा रहा है, तो क्रू क्या करे?",o:["उसे अनदेखा करे","सरल भाषा, संकेत या उपलब्ध सहायता से समझाए","उसे सीट से हटाए","बाकी यात्रियों को दोष दे"],a:1,e:"निर्देश को सरल और स्पष्ट रूप में दोहराना तथा समझ की पुष्टि करना मददगार है।"},
+{q:"विमान में 'galley' किस स्थान को कहा जाता है?",o:["कॉकपिट","यात्रियों का प्रवेश द्वार","विमान का सामान रखने वाला बाहरी क्षेत्र","जहाँ कैबिन में भोजन और पेय तैयार/व्यवस्थित किए जाते हैं"],a:3,e:"Galley विमान का वह क्षेत्र है जहां भोजन और पेय सेवा तैयार/व्यवस्थित होते हैं।"},
+{q:"एक यात्री घबराहट महसूस कर रहा है। प्रभावी तरीका क्या है?",o:["शांत आवाज में बात करना, ध्यान से सुनना और उचित सहायता देना","उसे शर्मिंदा करना","उसकी चिंता को मजाक बनाना","उसे अकेला छोड़ देना"],a:0,e:"शांत आश्वासन और ध्यान से सुनना, साथ ही जरूरत पर मदद लेना, उपयुक्त है।"},
+{q:"कैबिन क्रू को गोपनीय यात्री जानकारी के साथ कैसा व्यवहार करना चाहिए?",o:["सोशल मीडिया पर साझा करना","दोस्तों को बताना","गोपनीयता और संबंधित नीति का पालन करना","सार्वजनिक रूप से चर्चा करना"],a:2,e:"यात्री की निजी जानकारी सुरक्षित रखना पेशेवर जिम्मेदारी है।"},
+{q:"किसी आपातकालीन evacuation के दौरान क्रू को किस आधार पर काम करना चाहिए?",o:["अपनी पसंद से","प्रशिक्षण, विमान के निर्देश और स्थापित प्रक्रिया के अनुसार","यात्रियों के वीडियो के अनुसार","केवल एक यात्री की सलाह के अनुसार"],a:1,e:"आपातकालीन निकासी में प्रशिक्षण और विमान/एयरलाइन की प्रक्रिया का पालन करें।"},
+{q:"कैबिन क्रू के लिए time management क्यों जरूरी है?",o:["सुरक्षा जांच को छोड़ने के लिए","सिर्फ आराम करने के लिए","सेवा धीमी करने के लिए","सुरक्षा, सेवा और समयबद्ध कार्यों का प्रभावी समन्वय करने के लिए"],a:3,e:"कार्य प्राथमिकता और समय प्रबंधन सुरक्षा तथा सेवा दोनों को संतुलित करने में मदद करता है।"},
+{q:"यदि किसी यात्री को crew instruction के बारे में भ्रम हो, तो क्रू का सर्वोत्तम तरीका क्या है?",o:["निर्देश को स्पष्ट रूप से दोहराना, कारण समझाना और अनुपालन की पुष्टि करना","यात्री से बहस करना","निर्देश वापस लेना","यात्री को अनदेखा करना"],a:0,e:"स्पष्ट संवाद, उचित कारण और confirmation से भ्रम दूर हो सकता है।"}
+];
+const letters=["A","B","C","D"];
+const quiz=document.getElementById("quiz");
+const keygrid=document.getElementById("keygrid");
+let answered=new Set();
+function render(){
+quiz.innerHTML="";
+qs.forEach((q,i)=>{
+let card=document.createElement("article");card.className="question";card.dataset.index=i;card.dataset.search=(q.q+" "+q.o.join(" ")).toLowerCase();
+card.innerHTML=`<div class="qhead"><span class="badge">Q${i+1}</span><div class="qtext">${q.q}</div></div><div class="options"></div><div class="answer hidden" id="answer${i}">Answer: __________</div><div class="answer explain hidden" id="explain${i}">${q.e}</div>`;
+let opts=card.querySelector(".options");
+q.o.forEach((opt,j)=>{let b=document.createElement("button");b.className="option";b.innerHTML=`<span class="letter">${letters[j]}.</span><span>${opt}</span>`;b.onclick=()=>choose(i,j,card);opts.appendChild(b)});
+quiz.appendChild(card);
+});
+keygrid.innerHTML=qs.map((q,i)=>`<div class="keyitem">Q${i+1} → <b>${letters[q.a]}</b></div>`).join("");
+}
+function choose(i,j,card){
+if(answered.has(i))return;answered.add(i);
+let buttons=card.querySelectorAll(".option");
+buttons.forEach((b,k)=>{b.disabled=true;if(k===qs[i].a)b.classList.add("correct");if(k===j&&j!==qs[i].a)b.classList.add("wrong")});
+let ans=document.getElementById("answer"+i);ans.textContent="Answer: "+letters[qs[i].a]+". "+qs[i].o[qs[i].a];ans.classList.remove("hidden");
+document.getElementById("explain"+i).classList.remove("hidden");
+updateScore();
+}
+function showAll(){qs.forEach((q,i)=>{let card=document.querySelector(`[data-index="${i}"]`);card.querySelectorAll(".option").forEach((b,j)=>{if(j===q.a)b.classList.add("correct");b.disabled=true});let ans=document.getElementById("answer"+i);ans.textContent="Answer: "+letters[q.a]+". "+q.o[q.a];ans.classList.remove("hidden");document.getElementById("explain"+i).classList.remove("hidden");answered.add(i)});updateScore()}
+function hideAll(){qs.forEach((q,i)=>{let card=document.querySelector(`[data-index="${i}"]`);card.querySelectorAll(".option").forEach((b,j)=>{b.classList.remove("correct","wrong");b.disabled=false});let ans=document.getElementById("answer"+i);ans.textContent="Answer: __________";ans.classList.add("hidden");document.getElementById("explain"+i).classList.add("hidden")});answered.clear();updateScore()}
+function updateScore(){document.getElementById("score").textContent="उत्तर दिए: "+answered.size+" / 30"}
+function searchQuestions(){let term=document.getElementById("search").value.toLowerCase();let visible=0;document.querySelectorAll(".question").forEach(card=>{let show=card.dataset.search.includes(term);card.classList.toggle("hidden-card",!show);if(show)visible++});document.getElementById("counter").textContent="दिखाए गए प्रश्न: "+visible+" / 30"}
+function copyKey(){let s=qs.map((q,i)=>`Q${i+1} → ${letters[q.a]}`).join("\n");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(()=>document.getElementById("copyStatus").textContent="Answer key copied!").catch(()=>fallbackCopy(s))}else fallbackCopy(s)}
+function fallbackCopy(s){let ta=document.createElement("textarea");ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");document.getElementById("copyStatus").textContent="Answer key copied!"}catch(e){document.getElementById("copyStatus").textContent="Copy unavailable, please select and copy manually."}ta.remove()}
+function goTop(){window.scrollTo({top:0,behavior:"smooth"})}
+function toggleTheme(){let light=document.body.dataset.light==="1";if(!light){document.body.dataset.light="1";document.body.style.background="linear-gradient(#e8eef8,#dce6f5)";document.body.style.color="#111827";document.querySelectorAll(".panel,.question").forEach(e=>{e.style.background="rgba(255,255,255,.8)";e.style.color="#111827"});document.querySelectorAll(".option").forEach(e=>e.style.color="#111827")}else{document.body.dataset.light="0";document.body.style.background="";document.body.style.color="";document.querySelectorAll(".panel,.question").forEach(e=>{e.style.background="";e.style.color=""});document.querySelectorAll(".option").forEach(e=>e.style.color="")}}
+render();
+</script>
+</body>
+</html>
